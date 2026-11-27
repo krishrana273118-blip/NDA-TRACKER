@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discipline & Gains Tracker — NDA Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <h1>Discipline &amp; Gains Tracker</h1>
+      <span class="rank-top-pill" id="topRankPill">🪖 Cadet Aspirant</span>
+    </div>
+    <div class="toolbar-controls">
+      <div class="month-nav">
+        <button id="prevMonthBtn" title="Previous Month">◀</button>
+        <div class="month-label" id="monthLabel">November 2026</div>
+        <button id="nextMonthBtn" title="Next Month">▶</button>
+      </div>
+      <button class="btn" id="darkModeBtn">🌙 Dark</button>
+      <button class="btn" id="exportBtn">Export Backup</button>
+      <button class="btn" id="importBtn">Import Backup</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" />
+      <button class="btn" id="clearMonthBtn">Clear Month</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Daily Check-In Logger</span>
+        <div class="day-stepper">
+          <button class="btn" id="prevDayBtn">◀ Prev Day</button>
+          <span class="day-pill" id="selectedDayLabel">Day 1</span>
+          <button class="btn" id="nextDayBtn">Next Day ▶</button>
+        </div>
+      </div>
+      <div class="logger-body">
+        <div class="targets-hint">Log your numbers for the selected day (or tap any day number in the grid below). Hitting your target automatically checks off that habit!</div>
+        <div class="logger-grid">
+          <div class="log-box"><div class="log-box-top"><span>🔥 Kcal Intake</span><span class="log-badge" id="badge_kcal">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="kcal" placeholder="e.g. 2650" min="0" step="50" /><span class="unit-lbl">kcal</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="kcal" min="500" step="50" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>🥩 Protein</span><span class="log-badge" id="badge_protein">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="protein" placeholder="e.g. 115" min="0" step="5" /><span class="unit-lbl">g</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="protein" min="20" step="5" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>💧 Hydration</span><span class="log-badge" id="badge_water">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="water" placeholder="e.g. 3.0" min="0" step="0.25" /><span class="unit-lbl">L</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="water" min="1" step="0.25" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>🏃 Running</span><span class="log-badge" id="badge_run">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="run" placeholder="e.g. 2.5" min="0" step="0.1" /><span class="unit-lbl">km</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="run" min="0.5" step="0.1" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>💪 Workout</span><span class="log-badge" id="badge_workout">Pending</span></div><div class="log-input-row"><button class="toggle-btn" id="toggleWorkoutBtn">Mark Workout Done</button></div><div class="target-mini"><span>Monthly Goal</span><span id="workoutGoalDisplay">24 days</span></div></div>
+          <div class="log-box"><div class="log-box-top"><span>😴 Sleep</span><span class="log-badge" id="badge_sleep">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="sleep" placeholder="e.g. 8.0" min="0" max="24" step="0.5" /><span class="unit-lbl">hrs</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="sleep" min="4" max="14" step="0.5" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>📚 Study Duration</span><span class="log-badge" id="badge_study">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="study" placeholder="e.g. 3.5" min="0" max="24" step="0.5" /><span class="unit-lbl">hrs</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="study" min="0.5" max="16" step="0.5" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>🧠 Skill / Reading</span><span class="log-badge" id="badge_skill">0%</span></div><div class="log-input-row"><input type="number" class="num-input" data-log="skill" placeholder="e.g. 30" min="0" step="5" /><span class="unit-lbl">mins</span></div><div class="target-mini"><span>Daily Goal (&ge;)</span><input type="number" data-target="skill" min="5" step="5" /></div></div>
+          <div class="log-box"><div class="log-box-top"><span>📵 Screen Discipline</span><span class="log-badge" id="badge_screen">Pending</span></div><div class="log-input-row"><button class="toggle-btn" id="toggleScreenBtn">No Doomscrolling</button></div><div class="target-mini"><span>Focus Rule</span><span>Phone away at night</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div class="card">
+        <div class="overview-section">
+          <div class="chart-scroll"><div class="bar-chart-wrap" id="barChartWrap"></div></div>
+          <div class="rings-row" id="weekRingsRow"></div>
+        </div>
+        <div class="card-header">
+          <span class="card-title">Daily Discipline Matrix</span>
+          <span style="font-size:11.5px; color:var(--text-muted);">Tap a day header to log numbers, or tap checkboxes directly</span>
+        </div>
+        <div class="table-scroll"><table class="habit-table" id="dailyHabitTable"></table></div>
+      </div>
+      <aside class="side-stack">
+        <div class="card"><div class="card-header"><span class="card-title">Monthly Totals &amp; Averages</span></div><div class="metrics-summary" id="metricsSummaryGrid"></div></div>
+        <div class="motivation-banner" id="motivationBanner">Keep going! 🚀</div>
+        <div class="card"><div class="progress-subhead"><div class="title">Daily Progress</div><div class="sub" id="overallCompletedText">0 / 0 completed</div></div><table class="side-table" id="dailyProgressTable"></table></div>
+      </aside>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="card">
+        <div class="card-header" style="background: var(--w2-soft);"><span class="card-title">⚖️ Weight Gain Per Week</span><span id="weightSummaryBadge" class="gain-pill gain-neu">0.0 kg total</span></div>
+        <div class="weight-body">
+          <div class="weight-top-row">
+            <div style="display:flex; justify-content:center;" id="weightDonutBox"></div>
+            <div class="weight-goal-inputs">
+              <div class="wg-field"><label>Start Weight (kg)</label><input type="number" step="0.1" id="startWeightInput" /></div>
+              <div class="wg-field"><label>Target Weight (kg)</label><input type="number" step="0.1" id="targetWeightInput" /></div>
+              <div class="wg-field"><label>Weekly Goal (kg)</label><input type="number" step="0.1" id="weeklyGainGoalInput" /></div>
+            </div>
+          </div>
+          <table class="weight-table"><thead><tr><th>Period</th><th>Weight (kg)</th><th>Weekly Gain</th><th>Status</th></tr></thead><tbody id="weightTableBody"></tbody></table>
+          <div class="weight-chart-wrap" id="weightChartBox"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header" style="background: var(--w3-soft);"><span class="card-title">📈 Improvement Section</span><span style="font-size:11px; color:var(--text-muted);">Auto-Insights &amp; Action Plan</span></div>
+        <div class="imp-body">
+          <div class="insights-grid" id="autoInsightsBox"></div>
+          <div class="imp-text-grid">
+            <div class="imp-box"><label>What Improved (Wins)</label><textarea class="imp-textarea" id="winsInput" placeholder="e.g., Hit 2600 kcal + 110g protein 6 days in a row..."></textarea></div>
+            <div class="imp-box"><label>Where to Improve Next</label><textarea class="imp-textarea" id="focusInput" placeholder="e.g., Keep phone out of bed after 10:30 PM to hit 8 hrs sleep..."></textarea></div>
+          </div>
+          <div><div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Action Steps for Improvement</div><div class="action-list" id="improvementList"></div></div>
+          <div class="add-action-row"><input type="text" id="newImprovementInput" placeholder="Add an improvement step..." /><button class="btn btn-primary" id="addImprovementBtn">+ Add</button></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header" style="background: var(--w4-soft);"><span class="card-title">🎖️ NDA Cadet Ranks &amp; Tactical Perks</span><span style="font-size:11px; color:var(--text-muted);">Earn XP from habits, streaks, workouts, progressive runs &amp; gains</span></div>
+      <div class="section-body" id="ranksAndPerksBody"></div>
+    </section>
+
+    <div class="nda-grid">
+      <section class="card">
+        <div class="card-header" style="background: var(--w1-soft);"><span class="card-title">🏃 NDA Split &amp; Progressive Running Lab</span><span class="gain-pill gain-neu" id="runPhaseBadge">Phase 1: Build-Up</span></div>
+        <div class="section-body">
+          <div class="rings-row" id="runningDonutsRow"></div>
+          <div class="run-status-banner" id="runStatusBanner"></div>
+          <div class="form-grid">
+            <div class="mini-field"><label>Run Sessions Done</label><input type="number" id="runSessionsInput" min="0" step="1" /></div>
+            <div class="mini-field"><label>1.6 km Time (mm:ss)</label><input type="text" id="run1600TimeInput" placeholder="e.g. 6:45" /></div>
+            <div class="mini-field"><label>Log Distance (km)</label><input type="number" id="runLogKmInput" step="0.1" min="0" /></div>
+            <div class="mini-field" style="justify-content:flex-end;"><button class="btn btn-primary" id="completeRunSessionBtn" style="width:100%; padding:7px;">✓ Log Run Session</button></div>
+          </div>
+          <div><div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Next 6 Planned Runs (1 km → +300m/session to 5 km → Sat 1.6 km Max + Sun 5 km + 400m/wk)</div><div class="run-queue" id="upcomingRunsQueue"></div></div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><span style="font-size:11px; font-weight:600; color:var(--text-muted);">Weekly Lifting, Walk &amp; Run Schedule</span><button class="btn btn-sm" id="syncRunTargetBtn">Set Day's Run Target</button></div>
+            <div class="table-scroll"><table class="split-table" id="ndaSplitTable"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header" style="background: var(--w5-soft);"><span class="card-title">🧬 Daily Activity, TDEE &amp; Expected Gains</span><span class="gain-pill gain-neu" id="bmrFormulaBadge">Mifflin-St Jeor + Factorial MET</span></div>
+        <div class="section-body">
+          <div class="comp-mode-bar">
+            <label style="font-size:11.5px; font-weight:600; display:flex; align-items:center; gap:5px; cursor:pointer;"><input type="checkbox" id="compSyncDayCheck" checked /> Sync Selected Day (Sleep, Study, Run, Kcal, Protein, Gym)</label>
+            <button class="btn btn-sm" id="syncWeightTrackerBtn">↻ Pull Latest Weight</button>
+          </div>
+          <div class="form-grid">
+            <div class="mini-field"><label>Sex</label><select id="bcSex"><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div class="mini-field"><label>Age (yrs)</label><input type="number" id="bcAge" min="14" max="60" /></div>
+            <div class="mini-field"><label>Height (cm)</label><input type="number" id="bcHeight" min="130" max="220" /></div>
+            <div class="mini-field"><label>Weight (kg)</label><input type="number" id="bcWeight" min="35" max="150" step="0.1" /></div>
+            <div class="mini-field"><label>Body Fat % (opt)</label><input type="number" id="bcBf" min="4" max="45" step="0.5" placeholder="Auto" /></div>
+            <div class="mini-field"><label>Lifting Exp.</label><select id="bcExp"><option value="beginner">Beginner (&lt;1y)</option><option value="intermediate">Intermed (1-3y)</option><option value="advanced">Advanced (3y+)</option></select></div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Daily Activities (24-Hour Maintenance &amp; Tissue Gain Calculator)</div>
+            <div class="form-grid">
+              <div class="mini-field"><label>😴 Sleep (hrs)</label><input type="number" id="actSleep" min="0" max="16" step="0.5" /></div>
+              <div class="mini-field"><label>📚 Study/Desk (hrs)</label><input type="number" id="actStudy" min="0" max="16" step="0.5" /></div>
+              <div class="mini-field"><label>🚶 Standing (hrs)</label><input type="number" id="actStand" min="0" max="16" step="0.5" /></div>
+              <div class="mini-field"><label>👟 Extra Steps/day</label><input type="number" id="actSteps" min="0" max="30000" step="500" /></div>
+              <div class="mini-field"><label>🏋️ Gym Lift (mins)</label><input type="number" id="actLiftMins" min="0" max="180" step="5" /></div>
+              <div class="mini-field"><label>💪 Lift Effort</label><select id="actLiftIntensity"><option value="0">Rest (0)</option><option value="4.2">Moderate</option><option value="5.5">Heavy</option></select></div>
+              <div class="mini-field"><label>🚶 Walk (km)</label><input type="number" id="actWalkKm" min="0" max="20" step="0.5" /></div>
+              <div class="mini-field"><label>🏃 Run (km)</label><input type="number" id="actRunKm" min="0" max="30" step="0.1" /></div>
+              <div class="mini-field"><label>⚡ Run Pace</label><select id="actRunEffort"><option value="slow">Slow Pace</option><option value="fast">Fast 1.6km</option></select></div>
+              <div class="mini-field"><label>🪖 PT/Drill (min)</label><input type="number" id="actPtMins" min="0" max="180" step="5" /></div>
+              <div class="mini-field"><label>🔥 Intake (kcal)</label><input type="number" id="actKcal" min="800" max="6000" step="50" /></div>
+              <div class="mini-field"><label>🥩 Protein (g)</label><input type="number" id="actProtein" min="20" max="350" step="5" /></div>
+            </div>
+          </div>
+          <div id="bodyCompOutputs"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header" style="background: var(--w1-soft);"><span class="card-title">🎖️ AI NDA Coach &amp; Mentor (Gemini Connected)</span><span class="gain-pill gain-neu" id="coachStatusPill">Offline Smart Coach Ready</span></div>
+      <div class="section-body">
+        <div class="coach-config">
+          <span style="font-size:11.5px; font-weight:600;">Gemini API Key:</span>
+          <input type="password" id="geminiKeyInput" placeholder="Paste Google AI Studio key (AIza...)" style="min-width:210px; flex:1;" />
+          <select id="geminiModelSelect">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Free Tier)</option>
+            <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Paid)</option>
+          </select>
+          <button class="btn btn-primary" id="saveGeminiKeyBtn">Save Key</button>
+          <button class="btn" id="clearChatBtn">Clear Chat</button>
+          <label style="font-size:11px; color:var(--text-muted); display:flex; align-items:center; gap:4px; cursor:pointer;"><input type="checkbox" id="shareContextCheck" checked /> Attach live stats</label>
+        </div>
+        <div class="coach-quick-row">
+          <button class="btn btn-sm" data-quick-prompt="Audit my current month discipline, weak pillars, calorie balance, and give me a strict 7-day NDA improvement plan.">📊 Full Tracker Audit</button>
+          <button class="btn btn-sm" data-quick-prompt="Evaluate my maintenance TDEE, protein, and expected muscle vs fat vs glycogen gain. Should I adjust my calories?">🍖 Clean Bulk &amp; Gains Check</button>
+          <button class="btn btn-sm" data-quick-prompt="Evaluate my running progression and 1.6 km speed prep for NDA physicals while protecting Monday leg day.">🏃 NDA Running Coach</button>
+          <button class="btn btn-sm" data-quick-prompt="Build a daily NDA Written (Maths + GAT) and SSB OLQ routine around my study hours and screen discipline.">📚 UPSC NDA + SSB Strategy</button>
+        </div>
+        <div class="chat-box" id="coachChatBox"></div>
+        <div class="chat-input-row">
+          <input type="text" id="coachUserInput" placeholder="Ask your NDA Coach anything (Maths/GAT, SSB, diet, recovery, running pace)..." />
+          <button class="btn btn-primary" id="sendCoachBtn">Ask Coach ▶</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Saved!</div>
+  <script src="core.js"></script>
+  <script src="nda.js"></script>
+</body>
+    </html>
